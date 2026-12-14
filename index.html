@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <title>CV Builder — منشئ السير الذاتية</title>
+
+  <!-- خطوط (تحتاج إنترنت؛ بدونها يستخدم المتصفح خطاً افتراضياً) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;800&family=Inter:wght@400;600;700&family=Playfair+Display:wght@500;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind عبر CDN (اختياري: التطبيق يعمل بـ style.css وحده) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="brand">📄 <b>CV Builder</b></div>
+    <button id="plan-badge" class="badge" type="button">الخطة: المجانية</button>
+  </header>
+
+  <main id="app" data-tab="form">
+
+    <!-- ===================== 1) النموذج ===================== -->
+    <section id="panel-form" class="panel">
+      <div class="card">
+        <h2>👤 البيانات الشخصية</h2>
+        <div class="photo-row">
+          <div id="photo-pv" class="photo-pv"></div>
+          <div>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer">اختيار صورة
+              <input id="photo-in" type="file" accept="image/*" hidden>
+            </label>
+            <button id="photo-rm" class="x" type="button" hidden>إزالة</button>
+          </div>
+        </div>
+        <label class="lbl">الاسم الكامل<input class="inp" data-p="name" autocomplete="name"></label>
+        <label class="lbl">المسمى الوظيفي<input class="inp" data-p="title"></label>
+        <div class="grid2">
+          <label class="lbl">البريد<input class="inp" data-p="email" type="email" inputmode="email"></label>
+          <label class="lbl">الهاتف<input class="inp" data-p="phone" type="tel" inputmode="tel"></label>
+          <label class="lbl">المدينة / الدولة<input class="inp" data-p="location"></label>
+          <label class="lbl">الموقع / LinkedIn<input class="inp" data-p="website" inputmode="url"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between"><h2 style="margin:0">📝 النبذة المختصرة</h2>
+          <button class="btn btn-ai" type="button" data-ai="summary">✨ تحسين بالذكاء الاصطناعي</button></div>
+        <textarea class="inp" data-p="summary" placeholder="جملتان إلى ثلاث عن خبرتك وما تقدّمه…"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>💼 الخبرات العملية</h2>
+        <div id="exp-list"></div>
+        <button class="btn btn-ghost btn-block" type="button" data-add="experience">＋ إضافة خبرة</button>
+      </div>
+
+      <div class="card">
+        <h2>🎓 التعليم</h2>
+        <div id="edu-list"></div>
+        <button class="btn btn-ghost btn-block" type="button" data-add="education">＋ إضافة مؤهل</button>
+      </div>
+
+      <div class="card">
+        <h2>🛠 المهارات واللغات</h2>
+        <label class="lbl">المهارات (افصل بفاصلة أو سطر جديد)<textarea class="inp" data-r="skills"></textarea></label>
+        <label class="lbl">اللغات<textarea class="inp" data-r="languages" style="min-height:60px"></textarea></label>
+      </div>
+
+      <button id="go-preview" class="btn btn-primary btn-block" type="button">👁 معاينة وإنشاء السيرة</button>
+      <p style="text-align:center"><button id="clear-all" class="x" type="button">مسح كل البيانات</button></p>
+    </section>
+
+    <!-- ===================== 2) القوالب ===================== -->
+    <section id="panel-templates" class="panel">
+      <div class="card"><h2>🎨 اختر القالب</h2>
+        <p class="muted" style="margin:0">القوالب المقفلة 🔒 تحتاج ترقية الخطة.</p></div>
+      <div id="tpl-groups"></div>
+    </section>
+
+    <!-- ===================== 3) المعاينة ===================== -->
+    <section id="panel-preview" class="panel">
+      <div class="card">
+        <div class="toolbar">
+          <label class="lbl">اتجاه/لغة السيرة
+            <select id="opt-dir" class="inp"><option value="rtl">عربي (RTL)</option><option value="ltr">English (LTR)</option></select></label>
+          <div class="lockable" id="lk-font"><label class="lbl">الخط
+            <select id="opt-font" class="inp">
+              <option value="">افتراضي القالب</option><option value="cairo">Cairo</option><option value="tajawal">Tajawal</option>
+              <option value="amiri">Amiri (نسخ)</option><option value="inter">Inter</option><option value="playfair">Playfair</option>
+            </select></label></div>
+          <div class="lockable" id="lk-color"><label class="lbl">لون القالب
+            <input id="opt-accent" class="inp" type="color" value="#2563eb"></label></div>
+          <div style="align-self:end"><button id="reset-accent" class="btn btn-ghost btn-block btn-sm" type="button">↺ لون القالب الأصلي</button></div>
+        </div>
+        <button id="open-export" class="btn btn-primary btn-block" type="button">⬇ إنشاء / تحميل السيرة</button>
+        <p id="ad-hint" class="muted" style="text-align:center;margin:8px 0 0">📺 الخطة المجانية: يظهر إعلان قصير قبل كل تحميل.</p>
+      </div>
+      <div id="sample-note" class="sample-note" hidden>هذه معاينة بيانات تجريبية — ابدأ بملء بياناتك في تبويب «البيانات».</div>
+      <div id="pv-wrap" class="pv-wrap"><div id="pv-stage" class="pv-pages"></div></div>
+    </section>
+  </main>
+
+  <nav id="tabbar">
+    <button class="tab active" data-tab="form" type="button"><span>✍️</span>البيانات</button>
+    <button class="tab" data-tab="templates" type="button"><span>🎨</span>القوالب</button>
+    <button class="tab" data-tab="preview" type="button"><span>👁</span>المعاينة</button>
+  </nav>
+
+  <!-- منطقة الطباعة (مخفية على الشاشة) -->
+  <div id="print-area"></div>
+
+  <!-- ============ نافذة الإعلان (محاكاة Interstitial) ============ -->
+  <div id="ad-modal" class="modal ad-modal">
+    <div class="ad-box">
+      <span class="ad-tag">إعلان</span>
+      <div id="ad-creative" class="ad-creative"></div>
+      <div class="ad-bar"><i id="ad-bar"></i></div>
+      <button id="ad-close" class="btn btn-primary btn-block" type="button" disabled>انتظر 5…</button>
+      <p class="muted" style="color:#94a3b8;margin-top:10px">رقّ خطتك إلى Basic Pro أو أعلى لإزالة الإعلانات.</p>
+      <button id="ad-upgrade" class="x" type="button" style="background:#fff">عرض الخطط</button>
+    </div>
+  </div>
+
+  <!-- ============ نافذة التصدير ============ -->
+  <div id="export-modal" class="modal"><div class="sheet">
+    <div class="row-between"><h2>⬇ اختر صيغة التحميل</h2><button class="x" data-close>إغلاق</button></div>
+    <div id="export-list"></div>
+    <p id="export-note" class="muted"></p>
+  </div></div>
+
+  <!-- ============ نافذة الخطط ============ -->
+  <div id="pricing-modal" class="modal"><div class="sheet">
+    <div class="row-between"><h2>💎 خطط الاشتراك</h2><button class="x" data-close>إغلاق</button></div>
+    <p class="muted" style="margin:0">وضع تجريبي: التفعيل يتم محلياً دون دفع حقيقي.</p>
+    <div id="pricing-list"></div>
+  </div></div>
+
+  <div id="toast"></div>
+
+  <script src="templates.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
