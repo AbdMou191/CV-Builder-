@@ -56,7 +56,10 @@
     `<div class="sub">${esc(e.school)}</div></div>`).join('');
   const sum = (d) => (d.personal.summary ? `<p>${esc(d.personal.summary)}</p>` : '');
   const sec = (title, body) =>
-    body ? `<section class="sec"><h3>${title}</h3><div class="sb">${body}</div></section>` : '';
+  body ? `<section class="sec" data-cv-section>
+    <h3>${title}</h3>
+    <div class="sb">${body}</div>
+  </section>` : '';
 
   /* ---------- القوالب ---------- */
   const TEMPLATES = [
