@@ -47,12 +47,12 @@
   };
   const expItems = (d) => {
     const h = (d.experience || []).filter((e) => e.role || e.company).map((e) =>
-      `<div class="item"><div class="item-h"><b>${esc(e.role)}</b><span class="date">${esc(e.period)}</span></div>` +
+      `<div class="item" data-cv-item data-cv-item-type="experience"><div class="item-h"><b>${esc(e.role)}</b><span class="date">${esc(e.period)}</span></div>` +
       `<div class="sub">${esc(e.company)}</div>${bullets(e.desc)}</div>`).join('');
     return h ? `<div class="exp">${h}</div>` : '';
   };
   const eduItems = (d) => (d.education || []).filter((e) => e.degree || e.school).map((e) =>
-    `<div class="item"><div class="item-h"><b>${esc(e.degree)}</b><span class="date">${esc(e.period)}</span></div>` +
+    `<div class="item" data-cv-item data-cv-item-type="education"><div class="item-h"><b>${esc(e.degree)}</b><span class="date">${esc(e.period)}</span></div>` +
     `<div class="sub">${esc(e.school)}</div></div>`).join('');
   const sum = (d) => (d.personal.summary ? `<p>${esc(d.personal.summary)}</p>` : '');
   const sec = (title, body) =>
