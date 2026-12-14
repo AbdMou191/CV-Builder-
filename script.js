@@ -209,14 +209,15 @@
   function fitPreview() {
     const wrap = $('#pv-wrap'), stage = $('#pv-stage');
     if (!wrap.clientWidth || !stage.firstElementChild) return;
-    const s = Math.min(1, wrap.clientWidth / stage.firstElementChild.offsetWidth);
-    stage.style.transform = `scale(${s})`;
-    wrap.style.height = stage.offsetHeight * s + 'px';
+      const page = stage.querySelector('.preview-page');
+      const s = Math.min(1, wrap.clientWidth / page.offsetWidth);
+      stage.style.transform = `scale(${s})`;
+      wrap.style.height = stage.offsetHeight * s + 'px';
   }
   function renderPreview() {
     const empty = isEmpty(state.data);
     const data = empty ? (state.opt.dir === 'rtl' ? CVT.SAMPLE_AR : CVT.SAMPLE_EN) : state.data;
-    $('#pv-stage').innerHTML = CVT.renderCV(data, state.opt);
+    $('#pv-stage').innerHTML = `<div class="preview-page">${CVT.renderCV(data, state.opt)}</div>`;
     $('#sample-note').hidden = !empty;
     fitPreview();
   }
