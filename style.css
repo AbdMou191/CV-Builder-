@@ -252,3 +252,10 @@ input[type=color].inp { padding: 3px; height: 44px; }
   flex-direction: column;
   gap: 20px;
 }
+
+.preview-page {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  box-sizing: border-box;
+   }
