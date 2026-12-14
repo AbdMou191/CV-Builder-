@@ -73,8 +73,8 @@
 
     { id: 'modern', name: 'Modern Side', tier: 'free', accent: '#0f766e',
       render: (d, T) => { const p = d.personal; return `
-        <aside class="side">${photo(p)}${sec(T.contact, ctLines(p))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</aside>
-        <div class="main"><h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div>
+        <aside class="side" data-cv-lane="side">${photo(p)}${sec(T.contact, ctLines(p))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</aside>
+        <div class="main" data-cv-lane="main"><h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div>
         ${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}${sec(T.edu, eduItems(d))}</div>`; } },
 
     { id: 'minimal', name: 'Minimal Line', tier: 'free', accent: '#111827',
@@ -89,43 +89,51 @@
       render: (d, T) => { const p = d.personal; return `
         <header class="banner"><div><h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div></div>${photo(p)}</header>
         <div class="ct">${ctSpans(p)}</div>
-        <div class="cols"><div>${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}</div>
-        <div>${sec(T.edu, eduItems(d))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</div></div>`; } },
+        <div class="cols">
+  <div data-cv-lane="main">${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}</div>
+  <div data-cv-lane="side">${sec(T.edu, eduItems(d))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</div>
+</div>`; } },
 
     { id: 'creative', name: 'Creative Pills', tier: 'basic', accent: '#7c3aed',
       render: (d, T) => { const p = d.personal; return `
-        <div class="main"><h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div>
+        <div class="main" data-cv-lane="main"><h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div>
         ${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}${sec(T.edu, eduItems(d))}</div>
-        <aside class="side">${photo(p)}${sec(T.contact, ctLines(p))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</aside>`; } },
+        <aside class="side" data-cv-lane="side">${photo(p)}${sec(T.contact, ctLines(p))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</aside>`; } },
 
     /* ===== Advanced Pro — فاخرة (2) ===== */
     { id: 'goldlux', name: 'Gold Luxe', tier: 'advanced', accent: '#c9a24b',
       render: (d, T) => { const p = d.personal; return `
-        <aside class="side">${photo(p)}${sec(T.contact, ctLines(p))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</aside>
-        <div class="main"><h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div>
+        <aside class="side" data-cv-lane="side">${photo(p)}${sec(T.contact, ctLines(p))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</aside>
+        <div class="main" data-cv-lane="main"><h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div>
         ${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}${sec(T.edu, eduItems(d))}</div>`; } },
 
     { id: 'noir', name: 'Noir Timeline', tier: 'advanced', accent: '#d4af37',
       render: (d, T) => { const p = d.personal; return `
         <header class="top"><div><h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div></div>${photo(p)}</header>
         <div class="ct">${ctSpans(p)}</div>
-        <div class="body"><div>${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}</div>
-        <div>${sec(T.edu, eduItems(d))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</div></div>`; } },
+        <div class="body">
+  <div data-cv-lane="main">${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}</div>
+  <div class="aside" data-cv-lane="side">${sec(T.edu, eduItems(d))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</div>
+</div>`; } },
 
     /* ===== Ultimate — حصرية (2) ===== */
     { id: 'royal', name: 'Royal Frame', tier: 'ultimate', accent: '#b8913a',
       render: (d, T) => { const p = d.personal; return `
         <div class="frame"><header class="hd">${photo(p)}<h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div>
         <div class="ct">${ctSpans(p)}</div></header>
-        <div class="cols"><div>${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}</div>
-        <div>${sec(T.edu, eduItems(d))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</div></div></div>`; } },
+        <div class="cols">
+  <div data-cv-lane="main">${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}</div>
+  <div data-cv-lane="side">${sec(T.edu, eduItems(d))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</div>
+</div>`; } },
 
     { id: 'platinum', name: 'Platinum Edge', tier: 'ultimate', accent: '#0d9488',
       render: (d, T) => { const p = d.personal; return `
         <header class="hero"><div><h1>${esc(p.name)}</h1><div class="ttl">${esc(p.title)}</div>
         <div class="ct">${ctSpans(p)}</div></div>${photo(p)}</header>
-        <div class="body"><div>${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}</div>
-        <div class="aside">${sec(T.edu, eduItems(d))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</div></div>`; } }
+        <div class="body">
+  <div data-cv-lane="main">${sec(T.summary, sum(d))}${sec(T.exp, expItems(d))}</div>
+  <div class="aside" data-cv-lane="side">${sec(T.edu, eduItems(d))}${sec(T.skills, chips(d.skills))}${sec(T.lang, chips(d.languages))}</div>
+</div>`; } }
   ];
 
   /* ---------- بيانات تجريبية للمعاينة والصور المصغّرة ---------- */
@@ -165,7 +173,11 @@
     const dir = opt.dir === 'ltr' ? 'ltr' : 'rtl';
     const accent = /^#[0-9a-f]{6}$/i.test(opt.accent || '') ? opt.accent : t.accent;
     const ff = opt.font && FONTS[opt.font] ? `--ff:${FONTS[opt.font]};` : '';
-    return `<div class="cv tpl-${t.id}" dir="${dir}" style="--accent:${accent};${ff}">${t.render(data, LABELS[dir])}</div>`;
+    
+    const lane = ['classic', 'minimal'].includes(t.id)
+  ? ' data-cv-lane="main"'
+  : '';
+  return `<div class="cv tpl-${t.id}"${lane} dir="${dir}" style="--accent:${accent};${ff}">${t.render(data, LABELS[dir])}</div>`;
   }
 
   window.CVT = { TEMPLATES, FONTS, renderCV, esc, list, SAMPLE_AR, SAMPLE_EN };
